@@ -90,7 +90,7 @@ export async function renderSettings(C, view) {
   host.appendChild(h('div', { class: 'sec' }, h('div', { class: 'sechead' }, h('h2', { class: 'h2' }, 'Sign in')),
     h('div', { class: 'kv', style: { marginBottom: '20px' } }, h('div', null, h('span', { class: 'k' }, 'Email'), h('span', { class: 'v' }, C.user.email || ''))),
     field('New password', p1), field('Confirm new password', p2), pb,
-    h('div', { class: 'sp24' }), h('button', { class: 'btn ghost', onclick: C.signOut }, 'Sign out')))
+    h('div', { class: 'sp24' }), h('button', { class: 'btn ghost', onclick: C.signOut }, 'Sign out'), h('div', { class: 'sp24' }), h('button', { class: 'linkbtn bad', onclick: async () => { if (!confirm('Delete your account and all your Aisle Match data? This cannot be undone.')) return; const { error } = await C.sb.functions.invoke('delete-account'); if (error) { C.toast(C.err(error), true); return } C.signOut() } }, 'Delete my account')))
   host.appendChild(h('div', { class: 'sec' }, h('p', { class: 'muted small' }, 'To delete your account, open Aisle Match in the app and go to Profile.')))
 }
 

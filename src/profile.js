@@ -1,3 +1,4 @@
+import { areasCard } from './areas.js'
 import { h, clear, icon, field, img, initial, toggle } from './lib.js'
 import { computeHealth, imageGuide } from './health.js'
 
@@ -197,11 +198,13 @@ export async function renderProfile(C, view) {
     const ig = txt(igNow ? '@' + igNow : '', { autocapitalize: 'none', placeholder: '@yourbusiness' })
     const fb = txt(v.facebook_url, { inputmode: 'url', autocapitalize: 'none' })
     const tt = txt(v.tiktok_url, { inputmode: 'url', autocapitalize: 'none' })
+    const cly = txt(v.calendly_url, { inputmode: 'url', autocapitalize: 'none', placeholder: 'calendly.com/yourname' })
     const b = h('button', { class: 'btn' }, 'Save contact and links')
-    b.addEventListener('click', () => save({ phone_number: phone.value.trim() || null, website_url: fixUrl(web.value), instagram: igHandle(ig.value) || '', instagram_url: igHandle(ig.value) ? 'https://instagram.com/' + igHandle(ig.value) : null, facebook_url: fixUrl(fb.value), tiktok_url: fixUrl(tt.value) }, b))
-    s.append(field('Phone', phone), field('Website', web), field('Instagram', ig), h('div', { class: 'row2' }, field('Facebook', fb), field('TikTok', tt)), b)
+    b.addEventListener('click', () => save({ phone_number: phone.value.trim() || null, website_url: fixUrl(web.value), instagram: igHandle(ig.value) || '', instagram_url: igHandle(ig.value) ? 'https://instagram.com/' + igHandle(ig.value) : null, facebook_url: fixUrl(fb.value), tiktok_url: fixUrl(tt.value), calendly_url: fixUrl(cly.value) }, b))
+    s.append(field('Phone', phone), field('Website', web), field('Instagram', ig), h('div', { class: 'row2' }, field('Facebook', fb), field('TikTok', tt)), field('Calendly', cly, 'Couples can book a consultation straight from your chat.'), b)
   })
 
+  const areaHost = h('div')
   form('Where you are based', (s) => {
     const sub = txt(v.suburb, { autocomplete: 'address-level2' })
     const pc = txt(v.postcode, { inputmode: 'numeric', maxlength: '4', autocomplete: 'postal-code' })
@@ -210,7 +213,8 @@ export async function renderProfile(C, view) {
     const b = h('button', { class: 'btn' }, 'Save location')
     b.addEventListener('click', () => save({ suburb: sub.value.trim() || null, postcode: pc.value.trim() || null, state: st.value || null }, b))
     s.append(h('div', { class: 'row2' }, field('Suburb', sub), field('Postcode', pc)), field('State', st), b,
-      h('p', { class: 'muted small', style: { marginTop: '14px' } }, 'Service areas and travel range are managed in the app, where the map search lives.'))
+      h('div', { class: 'sp16' }), areaHost)
+    areasCard(C).then(el => areaHost.appendChild(el)).catch(() => {})
   })
 
   /* ---- publish ---- */

@@ -3,6 +3,7 @@ import { referralCard } from './referral.js'
 import { loadLeads } from './data.js'
 import { goLiveChecks, fixCheck } from './profile.js'
 import { computeHealth, heroCard } from './health.js'
+import { analyticsSection } from './analytics.js'
 
 export function accessNote(C) {
   const a = C.access || {}
@@ -39,8 +40,9 @@ export async function renderOverview(C, view) {
 
   const statsHost = h('div'); const nextHost = h('div'); const leadsHost = h('div')
   const refHost = h('div')
-  const heroHost = h('div')
-  view.append(heroHost, statsHost, refHost, nextHost, leadsHost)
+  const heroHost = h('div'); const anHost = h('div')
+  view.append(heroHost, statsHost, anHost, refHost, nextHost, leadsHost)
+  analyticsSection(C).then((el) => { anHost.appendChild(el) }).catch(() => {})
   computeHealth(C).then((H) => { heroHost.appendChild(heroCard(C, H)) }).catch(() => {})
   referralCard(C).then((el) => { if (el) refHost.appendChild(el) }).catch(() => {})
   statsHost.appendChild(h('div', { class: 'skel' }))
