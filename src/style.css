@@ -724,3 +724,27 @@ button.item:hover { background: rgba(226,244,255,.45); }
   .h1{font-size:30px}
   .tab{font-size:11px}
 }
+
+/* ===== grain hero ===== */
+.fxg{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:#36241C}
+.fxg::before,.fxg::after{content:'';position:absolute;inset:-30%;will-change:transform,background-position}
+.fxg::before{background:linear-gradient(115deg,#2a1a14 0%,#4a3225 20%,#8c6a4c 36%,#C3A475 46%,#a8865f 52%,#5a3d2d 64%,#2a1a14 78%,#3d4f5c 92%,#2a1a14 100%);background-size:230% 230%;background-position:62% 40%;animation:fxA 14s ease-in-out infinite alternate}
+.fxg::after{background:linear-gradient(60deg,rgba(42,26,20,0) 0%,rgba(42,26,20,.7) 24%,rgba(42,26,20,0) 42%,rgba(189,215,235,.38) 54%,rgba(42,26,20,0) 68%,rgba(42,26,20,.65) 84%,rgba(42,26,20,0) 100%);background-size:210% 210%;background-position:20% 60%;animation:fxB 18s ease-in-out infinite alternate}
+.fxn{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.22;mix-blend-mode:screen;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:fxN .5s steps(1) infinite}
+@keyframes fxA{0%{background-position:62% 40%}100%{background-position:8% 80%}}
+@keyframes fxB{0%{background-position:20% 60%}100%{background-position:90% 20%}}
+@keyframes fxN{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+.hb{position:relative;overflow:hidden;border-radius:28px;color:#FBF6F0;padding:30px 30px 26px;margin-bottom:18px;isolation:isolate}
+.hb>.in{position:relative;z-index:2}
+.hb h1{font-family:var(--serif);font-weight:700;font-size:46px;line-height:1.02;letter-spacing:-.015em;margin:0}
+.hb p{margin:8px 0 0;color:rgba(251,246,240,.82);max-width:48ch}
+.hb .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:18px;margin-top:24px}
+.hb .big b{display:block;font-family:var(--serif);font-size:44px;line-height:1;font-variant-numeric:lining-nums}
+.hb .big span{font-size:12.5px;color:rgba(251,246,240,.78)}
+.hb .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.hb .acts button{border:1px solid rgba(251,246,240,.55);background:rgba(251,246,240,.08);color:#FBF6F0;border-radius:999px;min-height:38px;padding:0 16px;font-weight:600;font-size:13px}
+.hb .acts button:hover{background:#FBF6F0;color:#36241C}
+@media (max-width:899px){.hb{border-radius:24px;padding:24px 20px 20px}.hb h1{font-size:34px}.hb .big{grid-template-columns:repeat(3,1fr);gap:10px}.hb .big b{font-size:32px}}
+@media (prefers-reduced-motion:reduce){.fxg::before,.fxg::after,.fxn{animation:none}}
+.side .brand img{filter:none!important;background:#FBF6F0;border-radius:14px;padding:8px 14px;box-sizing:content-box;height:30px}
+.pagehead.hb{margin-bottom:18px}

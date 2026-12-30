@@ -23,10 +23,11 @@ export async function renderOverview(C, view) {
   view.classList.add('ov')
   const v = C.vendor
   const first = (v.business_name || '').trim()
-  view.appendChild(h('div', { class: 'pagehead' },
-    h('div', { class: 'eyebrow' }, 'Overview'),
-    h('h1', { class: 'h1' }, first || 'Welcome'),
-    h('p', null, 'Here is what needs your attention today.')))
+  const hrs = new Date().getHours()
+  view.appendChild(h('div', { class: 'hb' }, h('div', { class: 'fxg' }), h('div', { class: 'fxn' }), h('div', { class: 'in' },
+    h('h1', null, first || 'Welcome'),
+    h('p', null, (hrs < 12 ? 'Good morning' : hrs < 18 ? 'Good afternoon' : 'Good evening') + '. Here is what needs your attention today.'),
+    h('div', { class: 'acts' }, h('button', { onclick: () => C.go('leads') }, 'Leads'), h('button', { onclick: () => C.go('messages') }, 'Messages'), h('button', { onclick: () => C.go('calendar') }, 'Calendar'), h('button', { onclick: () => C.go('preview') }, 'What couples see')))))
   const note = accessNote(C)
   if (note) { view.appendChild(note); view.appendChild(h('div', { class: 'sp24' })) }
   if (!v.is_published) {
