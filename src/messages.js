@@ -542,7 +542,32 @@ export function renderMessages(C, view, parts, main) {
           if (isGroup) await C.sb.rpc('set_group_flags', { p_conv: conv.id, p_archived: next })
           else { const { error } = await C.sb.from('conversations').update({ is_archived_by_vendor: next }).eq('id', conv.id); if (error) { C.toast(C.err(error), true); return } }
           C.toast(next ? 'Archived' : 'Moved to inbox'); C.go('messages')
-        } }, icon('archive'), (isGroup ? conv.archived : conv.is_archived_by_vendor) ? 'Unarchive' : 'Archive'))
+        } }, icon('archive'), (isGroup ? conv.archived : conv.is_archived_by_vendor) ? 'Unarchive' : 'Archive'),
+        !isGroup ? h('button', { class: 'mi', onclick: async () => {
+          s.close()
+          const r = await C.sb.rpc('get_peer_phone', { p_conv: conv.id })
+          const row = Array.isArray(r.data) ? r.data[0] : r.data
+          const ph = row && row.phone
+          const d = C.sheet({ title: 'Phone number', body: h('div', null, ph ? h('div', null, h('p', { class: 'h3' }, ph), h('div', { class: 'actions' }, h('a', { class: 'btn', href: 'tel:' + ph }, 'Call'), h('button', { class: 'btn ghost', onclick: () => { try { navigator.clipboard.writeText(ph); C.toast('Copied') } catch (e) { C.toast('Could not copy', true) } } }, 'Copy'))) : h('p', { class: 'muted' }, 'This couple has not shared a phone number in chat.')) })
+        } }, icon('users'), 'Phone number') : null,
+        !isGroup ? h('button', { class: 'mi', onclick: async () => {
+          s.close()
+          const cp = await C.sb.from('couples').select('id').eq('id', conv.couple_id).maybeSingle()
+          const bs = cp.data ? (await C.sb.from('mood_boards').select('id,category').eq('couple_id', conv.couple_id)).data || [] : []
+          const pins = bs.length ? (await C.sb.from('mood_pins').select('image_url,note,board_id,category').eq('couple_id', conv.couple_id).order('display_order').limit(60)).data || [] : []
+          const body = pins.length ? h('div', { class: 'moodgrid' }, pins.map(p => h('figure', null, h('img', { src: img(p.image_url, 500), alt: '', loading: 'lazy' }), p.note ? h('figcaption', null, p.note) : null))) : h('p', { class: 'muted' }, 'This couple has not shared any mood board pins with you.')
+          C.sheet({ title: 'Mood board', body })
+        } }, icon('img'), 'Mood board') : null,
+        !isGroup ? h('button', { class: 'mi', onclick: async () => {
+          s.close()
+          if (!confirm('Block this couple? They will no longer be able to message you.')) return
+          try {
+            const c = await C.sb.from('couples').select('user_id').eq('id', conv.couple_id).single()
+            if (c.data && c.data.user_id) await C.sb.from('blocked_users').insert({ blocker_user_id: C.user.id, blocked_user_id: c.data.user_id, conversation_id: conv.id })
+            await C.sb.from('conversations').update({ is_archived_by_vendor: true }).eq('id', conv.id)
+            C.toast('Blocked'); C.go('messages')
+          } catch (e) { C.toast(C.err(e), true) }
+        } }, icon('flag'), 'Block this couple') : null)
       })
     }
 
