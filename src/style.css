@@ -715,8 +715,6 @@ button.item:hover { background: rgba(226,244,255,.45); }
 .sheet{border-radius:26px 26px 0 0}
 @media (min-width:700px){.sheet{border-radius:26px}}
 .auth{background:transparent}
-.authwrap,.main:has(>.auth){background:#2b1b14;background-image:radial-gradient(90% 60% at 20% 0%,rgba(195,164,117,.28),transparent 60%),radial-gradient(70% 60% at 100% 100%,rgba(189,215,235,.18),transparent 60%)}
-.main>.auth{background:#FBF6F0;border-radius:28px;margin:auto;min-height:0;padding:34px 28px;box-shadow:0 30px 80px rgba(0,0,0,.35);width:calc(100% - 28px);height:auto}
 @media (max-width:899px){
   .input,.select,.textarea,.msg-in{font-size:16px!important;min-height:46px}
   .btn{min-height:46px}.btn.sm{min-height:40px}
@@ -748,3 +746,22 @@ button.item:hover { background: rgba(226,244,255,.45); }
 @media (prefers-reduced-motion:reduce){.fxg::before,.fxg::after,.fxn{animation:none}}
 .side .brand img{filter:none!important;background:#FBF6F0;border-radius:14px;padding:8px 14px;box-sizing:content-box;height:30px}
 .pagehead.hb{margin-bottom:18px}
+
+.authwrap{display:flex!important;flex-direction:column;overflow-y:auto;background:#352219!important}
+.auth-art{flex:none;position:relative;height:36vh;min-height:240px;background-color:#352219;background-size:cover;background-position:center 30%;display:flex;flex-direction:column;justify-content:space-between;padding:calc(20px + env(safe-area-inset-top,0px)) 24px 52px}
+.auth-art::before{content:"";position:absolute;inset:0;background:rgba(30,18,12,.42)}
+.auth-art>*{position:relative}
+.auth-alogo{height:36px;width:auto;align-self:flex-start;filter:brightness(0) invert(1)}
+.auth-at b{display:block;font-family:var(--serif);font-weight:700;font-size:34px;line-height:38px;color:#fff}
+.auth-at p{margin:8px 0 0;font-size:14px;line-height:21px;color:rgba(255,255,255,.82);max-width:420px}
+.authwrap .auth{flex:1;min-height:0;background:#fbf8f3;border-radius:28px 28px 0 0;margin:-28px 0 0;width:100%;max-width:none;justify-content:flex-start;padding:32px 22px 40px;position:relative;box-shadow:none;height:auto}
+.authwrap .auth>*{width:100%;max-width:440px;margin-left:auto;margin-right:auto}
+.auth img.logo{display:none}
+.auth .alt{justify-content:center;text-align:center;align-items:center;margin-top:18px;font-size:14px;color:#6B5C52}
+@media (min-width:900px){
+.authwrap{flex-direction:row!important;overflow:hidden}
+.auth-art{flex:1.1;height:100%;min-height:0;padding:36px 48px 56px}
+.auth-alogo{height:42px}
+.auth-at b{font-size:54px;line-height:58px;max-width:520px}.auth-at p{font-size:16px;line-height:24px}
+.authwrap .auth{flex:0 0 min(580px,46%);border-radius:0;margin:0;justify-content:center;padding:40px 64px;overflow-y:auto}
+}

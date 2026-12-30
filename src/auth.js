@@ -14,9 +14,11 @@ function niceAuthError(e) {
 }
 
 export function renderAuth(C, mode, notice) {
-  const wrap = h('div', { class: 'main', style: { height: '100%' } })
+  const wrap = h('div', { class: 'main authwrap', style: { height: '100%' } })
   const box = h('div', { class: 'auth' })
-  wrap.appendChild(box)
+  const ART = { login: ['Your next booking is waiting.', 'Leads, messages and bookings, all in one place.'], signup: ['Meet couples who are ready to book.', 'Set up your profile and start getting found.'], forgot: ['It happens to everyone.', 'We will have you back in your portal in a minute.'], reset: ['Almost there.', 'Choose a new password and carry on.'] }[mode] || ['Welcome.', '']
+  const art = h('aside', { class: 'auth-art', style: { backgroundImage: 'url(https://res.cloudinary.com/dw7kndjnv/image/upload/w_1600,q_auto,f_auto/v1796691699/weddingbekadrian-1_mpa72h.jpg)' } }, h('img', { class: 'auth-alogo', src: LOGO, alt: 'Aisle Match' }), h('div', { class: 'auth-at' }, h('b', null, ART[0]), h('p', null, ART[1])))
+  wrap.append(art, box)
   const sb = C.sb
 
   const errEl = h('div', { class: 'err', role: 'alert' }, notice || '')
