@@ -677,3 +677,17 @@ button.item:hover { background: rgba(226,244,255,.45); }
 .ac-i:hover{background:var(--ice)}
 .areas .ar-form{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
 @media(max-width:560px){.an-strip{grid-template-columns:1fr 1fr}.an-cell:nth-child(2){border-right:0}.an-cell:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.chip.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.fp-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:6px 0 14px}
+.fp-sum{font-size:14px;color:var(--mute,#6b5c52)}
+.fp-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fp-stage{position:relative;border:1px solid var(--line-s);border-radius:18px;background:#fff;overflow:auto;max-height:62vh;touch-action:none}
+.fp-svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.fp-empty{position:absolute;left:0;right:0;top:38%;text-align:center;pointer-events:none}
+.fp-insp{margin-top:16px;border:1px solid var(--line-s);border-radius:18px;padding:18px;background:#fff}
+.fp-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.fp-num{display:flex;align-items:center;gap:8px}
+.fp-num b{min-width:30px;text-align:center}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line-s)}
+.swatch.on{box-shadow:0 0 0 2px var(--steel-d)}

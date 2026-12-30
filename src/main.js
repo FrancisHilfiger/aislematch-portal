@@ -14,9 +14,10 @@ import { renderPackages } from './packages.js'
 import { renderPreview } from './health.js'
 import { renderReviews } from './reviews.js'
 import { renderNotifications, renderSettings, renderBilling } from './more.js'
+import { renderFloorPlan } from './floorplan.js'
 
 const LOGO = 'https://res.cloudinary.com/dw7kndjnv/image/upload/v1782650520/Untitled_design_48_n1o4xm.png'
-const FONTS = 'https://fonts.googleapis.com/css2?family=Cormorant:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap'
+const FONTS = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600&display=swap'
 
 const NAV = [
   { id: 'overview', label: 'Overview', short: 'Home', icon: 'home' },
@@ -27,6 +28,7 @@ const NAV = [
   { id: 'profile', label: 'Profile', icon: 'user' },
   { id: 'preview', label: 'What couples see', icon: 'img' },
   { id: 'packages', label: 'Packages', icon: 'box' },
+  { id: 'floorplan', label: 'Floor plan', icon: 'grid', venue: true },
   { id: 'documents', label: 'Documents', icon: 'folder' },
   { id: 'reviews', label: 'Reviews', icon: 'star' },
   { id: 'notifications', label: 'Notifications', icon: 'bell' },
@@ -35,7 +37,7 @@ const NAV = [
 ]
 const VIEWS = {
   overview: renderOverview, leads: renderLeads, messages: renderMessages, calendar: renderCalendar, runsheet: renderRunsheet,
-  profile: renderProfile, preview: renderPreview, packages: renderPackages, documents: renderDocuments, reviews: renderReviews, notifications: renderNotifications, settings: renderSettings, billing: renderBilling,
+  profile: renderProfile, preview: renderPreview, packages: renderPackages, documents: renderDocuments, reviews: renderReviews, notifications: renderNotifications, settings: renderSettings, billing: renderBilling, floorplan: renderFloorPlan,
 }
 const OPEN_WHEN_LOCKED = ['billing', 'settings']
 
@@ -108,6 +110,7 @@ function boot(cfg) {
     let v = null
     try { v = await loadVendor() } catch (e) { showAuth('login', 'We could not load your account. ' + friendlyError(e)); return }
     if (!v) { await sb.auth.signOut(); showAuth('login', 'This login does not have a vendor profile. Couples use the Aisle Match app.'); return }
+    try { const r = await sb.from('vendor_category_links').select('categories(slug)').eq('vendor_id', v.id); C.isVenue = (r.data || []).some(x => x.categories && ['venues', 'venue'].includes(x.categories.slug)) } catch (e) { C.isVenue = false }
     startRealtime()
     buildShell()
     refreshBadges()
@@ -141,7 +144,7 @@ function boot(cfg) {
     const side = h('aside', { class: 'side' },
       h('div', { class: 'brand' }, h('img', { src: LOGO, alt: 'Aisle Match' })),
       h('div', { class: 'sub' }, 'Vendor portal'),
-      h('nav', { 'aria-label': 'Main' }, NAV.map(n => navBtn(n, 'nav', false))),
+      h('nav', { 'aria-label': 'Main' }, NAV.filter(n => !n.venue || C.isVenue).map(n => navBtn(n, 'nav', false))),
       h('div', { class: 'foot' },
         h('div', { class: 'who' }, (C.vendor && C.vendor.business_name) || ''),
         h('button', { class: 'btn ghost sm block', onclick: C.signOut }, 'Sign out')))
@@ -159,7 +162,7 @@ function boot(cfg) {
   }
 
   function openMore() {
-    const items = NAV.slice(4)
+    const items = NAV.slice(4).filter(n => !n.venue || C.isVenue)
     const s = C.sheet({
       title: (C.vendor && C.vendor.business_name) || 'More',
       body: h('div', { class: 'menu' },
