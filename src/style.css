@@ -754,7 +754,7 @@ button.item:hover { background: rgba(226,244,255,.45); }
 .auth-alogo{height:36px;width:auto;align-self:flex-start;filter:brightness(0) invert(1)}
 .auth-at b{display:block;font-family:var(--serif);font-weight:700;font-size:34px;line-height:38px;color:#fff}
 .auth-at p{margin:8px 0 0;font-size:14px;line-height:21px;color:rgba(255,255,255,.82);max-width:420px}
-.authwrap .auth{flex:1;min-height:0;background:#fbf8f3;border-radius:28px 28px 0 0;margin:-28px 0 0;width:100%;max-width:none;justify-content:flex-start;padding:32px 22px 40px;position:relative;box-shadow:none;height:auto}
+.authwrap .auth{flex:1 0 auto;min-height:min-content;background:#fbf8f3;border-radius:28px 28px 0 0;margin:-28px 0 0;width:100%;max-width:none;justify-content:flex-start;padding:32px 22px 40px;position:relative;box-shadow:none;height:auto}
 .authwrap .auth>*{width:100%;max-width:440px;margin-left:auto;margin-right:auto}
 .auth img.logo{display:none}
 .auth .alt{justify-content:center;text-align:center;align-items:center;margin-top:18px;font-size:14px;color:#6B5C52}
