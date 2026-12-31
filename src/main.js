@@ -73,22 +73,31 @@ function boot(cfg) {
 
   {
     const vv = window.visualViewport
-    let maxH = 0
-    const vk = navigator.virtualKeyboard
-    if (vk) { try { vk.overlaysContent = true; vk.addEventListener('geometrychange', () => fit()) } catch (e) {} }
+    const android = /Android/i.test(navigator.userAgent)
+    let maxH = 0, maxI = 0
     const fit = () => {
       const ih = window.innerHeight
-      const kh = vk && vk.overlaysContent ? Math.round(vk.boundingRect.height) : 0
-      const vh = kh > 0 ? ih - kh : (vv ? Math.min(vv.height, ih) : ih)
-      maxH = Math.max(maxH, vh + kh, ih)
+      maxI = Math.max(maxI, ih)
+      const vvh = vv ? vv.height : ih
+      let vh
+      if (android && !(vv && vvh < ih - 150)) {
+        host.style.height = '100dvh'
+        host.style.top = '0px'
+        vh = ih
+        maxH = Math.max(maxH, ih)
+        root.classList.toggle('kbopen', ih < maxI - 120)
+        return
+      }
+      vh = vv ? Math.min(vvh, ih) : ih
+      maxH = Math.max(maxH, vh, ih)
       host.style.height = vh + 'px'
-      host.style.top = (kh > 0 ? 0 : (vv ? vv.offsetTop : 0)) + 'px'
+      host.style.top = (vv ? vv.offsetTop : 0) + 'px'
       root.classList.toggle('kbopen', vh < maxH - 120)
     }
     const later = () => { fit(); [80, 200, 400, 800].forEach(t => setTimeout(fit, t)) }
     if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit) }
     window.addEventListener('resize', fit)
-    window.addEventListener('orientationchange', () => { maxH = 0; later() })
+    window.addEventListener('orientationchange', () => { maxH = 0; maxI = 0; later() })
     host.addEventListener('focusin', later); host.addEventListener('focusout', later)
     fit()
   }
