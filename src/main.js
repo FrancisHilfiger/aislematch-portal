@@ -74,12 +74,15 @@ function boot(cfg) {
   {
     const vv = window.visualViewport
     let maxH = 0
+    const vk = navigator.virtualKeyboard
+    if (vk) { try { vk.overlaysContent = true; vk.addEventListener('geometrychange', () => fit()) } catch (e) {} }
     const fit = () => {
       const ih = window.innerHeight
-      const vh = vv ? Math.min(vv.height, ih) : ih
-      maxH = Math.max(maxH, vh, ih)
+      const kh = vk && vk.overlaysContent ? Math.round(vk.boundingRect.height) : 0
+      const vh = kh > 0 ? ih - kh : (vv ? Math.min(vv.height, ih) : ih)
+      maxH = Math.max(maxH, vh + kh, ih)
       host.style.height = vh + 'px'
-      host.style.top = (vv ? vv.offsetTop : 0) + 'px'
+      host.style.top = (kh > 0 ? 0 : (vv ? vv.offsetTop : 0)) + 'px'
       root.classList.toggle('kbopen', vh < maxH - 120)
     }
     const later = () => { fit(); [80, 200, 400, 800].forEach(t => setTimeout(fit, t)) }

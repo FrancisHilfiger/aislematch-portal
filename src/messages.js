@@ -214,6 +214,12 @@ export function renderMessages(C, view, parts, main) {
       if (stick) jump.classList.add('hidden')
     }, { passive: true })
     msgsEl.addEventListener('photoload', () => { if (stick) toBottom(false) })
+    const pinNow = () => { if (stick) toBottom(false) }
+    const pinSoon = () => { pinNow(); requestAnimationFrame(pinNow); [120, 320, 700].forEach(t => setTimeout(pinNow, t)) }
+    if (window.ResizeObserver) new ResizeObserver(pinNow).observe(msgsEl)
+    new MutationObserver(() => requestAnimationFrame(pinNow)).observe(msgsEl, { childList: true })
+    msgsEl.addEventListener('load', pinNow, true)
+    input.addEventListener('focus', pinSoon)
 
     /* --- build one message --- */
     const nameOf = (uid) => (names[uid] && names[uid].display_name) || 'Member'
@@ -399,7 +405,7 @@ export function renderMessages(C, view, parts, main) {
     const addTemp = (patch) => {
       const id = 'tmp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)
       const m = { id, _key: id, conversation_id: conv.id, sender_id: me, body: null, attachment_url: null, attachment_type: null, message_type: null, is_read: false, created_at: new Date().toISOString(), _status: 'sending', ...patch }
-      msgs.push(m); stick = true; jump.classList.add('hidden'); draw(); toBottom(false)
+      msgs.push(m); stick = true; jump.classList.add('hidden'); draw(); toBottom(false); pinSoon()
       return m
     }
     const deliver = async (m, row) => {
