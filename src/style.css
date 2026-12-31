@@ -765,3 +765,10 @@ button.item:hover { background: rgba(226,244,255,.45); }
 .auth-at b{font-size:54px;line-height:58px;max-width:520px}.auth-at p{font-size:16px;line-height:24px}
 .authwrap .auth{flex:0 0 min(580px,46%);border-radius:0;margin:0;justify-content:center;padding:40px 64px;overflow-y:auto}
 }
+
+.root.kbopen .tabs{display:none!important}
+.root.kbopen .th-comp{padding-bottom:8px!important}
+.root.kbopen .compose{padding-bottom:10px!important}
+.root.kbopen .sheet .sf{padding-bottom:14px!important}
+.root.kbopen .vx-bar,.root.kbopen .ob-f{padding-bottom:12px!important}
+.root.kbopen .main:has(.msview),.root.kbopen .main:has(.svview),.root.kbopen .main:has(.pnview){padding-bottom:16px!important}
