@@ -81,8 +81,9 @@ function boot(cfg) {
       const vvh = vv ? vv.height : ih
       let vh
       if (android && !(vv && vvh < ih - 150)) {
-        host.style.height = '100dvh'
+        host.style.height = 'auto'
         host.style.top = '0px'
+        host.style.bottom = '0px'
         vh = ih
         maxH = Math.max(maxH, ih)
         root.classList.toggle('kbopen', ih < maxI - 120)
@@ -90,6 +91,7 @@ function boot(cfg) {
       }
       vh = vv ? Math.min(vvh, ih) : ih
       maxH = Math.max(maxH, vh, ih)
+      host.style.bottom = 'auto'
       host.style.height = vh + 'px'
       host.style.top = (vv ? vv.offsetTop : 0) + 'px'
       root.classList.toggle('kbopen', vh < maxH - 120)
