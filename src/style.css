@@ -772,3 +772,19 @@ button.item:hover { background: rgba(226,244,255,.45); }
 .root.kbopen .sheet .sf{padding-bottom:14px!important}
 .root.kbopen .vx-bar,.root.kbopen .ob-f{padding-bottom:12px!important}
 .root.kbopen .main:has(.msview),.root.kbopen .main:has(.svview),.root.kbopen .main:has(.pnview){padding-bottom:16px!important}
+
+.authwrap .auth{background-color:#fbf8f3;background-image:url(https://app.aislematch.com.au/bg-soft.webp);background-size:cover;background-position:top center;background-repeat:no-repeat}
+@media (min-width:900px){.authwrap .auth{background-size:460px auto;background-repeat:repeat}}
+.authwrap .auth .eyebrow{display:none}
+.authwrap .auth .h1{font-family:var(--serif);font-weight:700;font-size:36px;line-height:40px;color:#352219}
+.authwrap .auth .muted{color:#6B5C52;font-size:15px}
+.authwrap .field>.lbl{font-size:13px;font-weight:500;color:#352219;margin-bottom:6px}
+.authwrap .input{background:#e2f4ff;border:1px solid #c8d6de;border-radius:12px;padding:0 16px;min-height:50px;color:#352219;font-size:16px}
+.authwrap .input:focus{border-color:#8fa0a8;box-shadow:0 0 0 3px rgba(183,194,200,.4);outline:none}
+.authwrap .input::placeholder{color:#8aa3b3}
+.authwrap .pw{position:relative}
+.authwrap .pw .input{padding-right:68px}
+.authwrap .pw .eye{position:absolute;right:6px;top:0;bottom:0;padding:0 12px;background:none;border:0;color:#6B5C52;font:500 14px/1 var(--sans);cursor:pointer}
+.authwrap .btn{border-radius:999px;min-height:54px;font-size:15px;letter-spacing:0;text-transform:none;font-weight:500;box-shadow:0 8px 16px rgba(53,34,25,.22)}
+.authwrap .auth .fine{border-top:0;text-align:center;color:#6B5C52;margin-top:28px;padding-top:0}
+.authwrap .auth .alt .linkbtn{text-decoration:underline;text-underline-offset:3px;color:#352219}

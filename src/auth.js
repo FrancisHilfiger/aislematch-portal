@@ -13,6 +13,16 @@ function niceAuthError(e) {
   return m || 'Something went wrong. Please try again.'
 }
 
+function eye(input) {
+  const b = h('button', { class: 'eye', type: 'button', tabindex: '-1' }, 'Show')
+  b.addEventListener('click', () => {
+    const on = input.type === 'password'
+    input.type = on ? 'text' : 'password'
+    b.textContent = on ? 'Hide' : 'Show'
+  })
+  return h('div', { class: 'pw' }, input, b)
+}
+
 export function renderAuth(C, mode, notice) {
   const wrap = h('div', { class: 'main authwrap', style: { height: '100%' } })
   const box = h('div', { class: 'auth' })
@@ -33,7 +43,7 @@ export function renderAuth(C, mode, notice) {
     const btn = h('button', { class: 'btn block', type: 'submit' }, 'Sign in')
     const form = h('form', { novalidate: true },
       h('label', { class: 'field' }, h('span', { class: 'lbl' }, 'Email'), email),
-      h('label', { class: 'field' }, h('span', { class: 'lbl' }, 'Password'), pass),
+      h('label', { class: 'field' }, h('span', { class: 'lbl' }, 'Password'), eye(pass)),
       errEl, btn)
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault()
@@ -83,8 +93,8 @@ export function renderAuth(C, mode, notice) {
     const p2 = h('input', { class: 'input', type: 'password', autocomplete: 'new-password', placeholder: 'Type it again' })
     const btn = h('button', { class: 'btn block', type: 'submit' }, 'Save new password')
     const form = h('form', { novalidate: true },
-      h('label', { class: 'field' }, h('span', { class: 'lbl' }, 'New password'), p1),
-      h('label', { class: 'field' }, h('span', { class: 'lbl' }, 'Confirm password'), p2),
+      h('label', { class: 'field' }, h('span', { class: 'lbl' }, 'New password'), eye(p1)),
+      h('label', { class: 'field' }, h('span', { class: 'lbl' }, 'Confirm password'), eye(p2)),
       errEl, btn)
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault()
