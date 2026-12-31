@@ -90,6 +90,22 @@ function boot(cfg) {
     fit()
   }
 
+  {
+    const quiet = (el) => {
+      if (!el || el.nodeType !== 1) return
+      const list = /^(INPUT|TEXTAREA)$/.test(el.tagName) ? [el] : Array.from(el.querySelectorAll ? el.querySelectorAll('input,textarea') : [])
+      list.forEach(i => {
+        const t = (i.getAttribute('type') || 'text').toLowerCase()
+        if (t === 'password' || t === 'email' || t === 'file' || t === 'checkbox' || t === 'radio' || t === 'hidden') return
+        if (i.getAttribute('autocomplete') == null) i.setAttribute('autocomplete', 'off')
+        if (i.getAttribute('autocorrect') == null) i.setAttribute('autocorrect', 'on')
+        i.setAttribute('data-lpignore', 'true'); i.setAttribute('data-form-type', 'other')
+      })
+    }
+    quiet(root)
+    new MutationObserver((ms) => ms.forEach(m => m.addedNodes.forEach(quiet))).observe(root, { childList: true, subtree: true })
+  }
+
   const sb = createClient(cfg.supabaseUrl, cfg.anonKey, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'aislematch-portal-auth' },
   })
