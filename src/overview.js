@@ -12,6 +12,7 @@ export function accessNote(C) {
   if (a.reason === 'trial_active' && (a.trial_ends_at || v.trial_ends_at)) {
     const d = daysUntil(a.trial_ends_at || v.trial_ends_at)
     if (d !== null && d <= 7) return h('div', { class: 'note warn' }, h('b', null, d <= 0 ? 'Your free trial ends today. ' : 'Your free trial ends in ' + d + (d === 1 ? ' day. ' : ' days. ')), 'Add a card to keep your listing live.', go('See billing'))
+    if (d !== null) return h('div', { class: 'note' }, h('b', null, 'Free trial: ' + d + ' days remaining. '), 'Your trial ends on ' + fmtDate(a.trial_ends_at || v.trial_ends_at) + (v.stripe_subscription_id ? '. Your first payment is taken then.' : '. Add a card any time to keep your listing live after that.'), go('See billing'))
   }
   if (a.reason === 'past_due_grace') return h('div', { class: 'note bad' }, h('b', null, 'Your last payment did not go through. '), 'Update your payment details so your listing stays live.', go('Fix payment'))
   if (a.access === 'dashboard_only') return h('div', { class: 'note warn' }, h('b', null, 'Your listing is paused. '), 'You can still see your leads and messages, but couples cannot find you until you reactivate.', go('Reactivate'))
