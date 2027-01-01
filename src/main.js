@@ -288,11 +288,21 @@ function boot(cfg) {
     if (typeof C.cleanup === 'function') { try { C.cleanup() } catch (e) { /* ignore */ } }
     C.cleanup = null; C.onConvChange = null; C.onNotifChange = null
   }
+  const SID = (() => { try { let s = sessionStorage.getItem('am_sid'); if (!s) { s = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('am_sid', s) } return s } catch (e) { return Math.random().toString(36).slice(2) } })()
+  let lastPage = ''
+  function track(page) {
+    if (!C.user || page === lastPage) return
+    lastPage = page
+    try { sb.from('analytics_events').insert({ user_id: C.user.id, session_id: SID, event_name: 'page_view', properties: { page }, platform: 'web-vendor', app_version: 'web' }).then(() => {}, () => {}) } catch (e) {}
+  }
+  const pageName = (id) => id.charAt(0).toUpperCase() + id.slice(1).replace(/[-_]/g, ' ')
+
   function route() {
     if (!C.user || !C.vendor || !els.main) return
     cleanup()
     const parts = (location.hash.replace(/^#\/?/, '') || 'overview').split('/')
     const id = VIEWS[parts[0]] ? parts[0] : 'overview'
+    track(pageName(id))
     const main = els.main
     root.querySelectorAll('.scrim, .toast').forEach(n => n.remove())
     main.classList.remove('msgmode', 'rel')
