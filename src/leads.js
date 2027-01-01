@@ -58,6 +58,7 @@ async function renderDetail(C, view, coupleId) {
   const lead = all.find(l => l.coupleId === coupleId)
   clear(host)
   if (!lead) { host.appendChild(h('div', { class: 'empty' }, h('h2', { class: 'h3' }, 'Lead not found'), h('p', null, 'This couple may have been removed from your list.'))); return }
+  if (lead.matchId) C.sb.rpc('mark_lead_viewed', { p_match_id: lead.matchId }).then(() => {}, () => {})
 
   const names = lead.coupleName + (lead.partnerName ? ' & ' + lead.partnerName : '')
   host.appendChild(h('div', { class: 'pagehead', style: { display: 'flex', gap: '16px', alignItems: 'center', marginTop: '10px' } },
