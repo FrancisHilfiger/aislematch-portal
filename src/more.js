@@ -113,6 +113,11 @@ export async function renderBilling(C, view) {
   line('Plan', comp ? (tier ? tier[0] : 'Full access') + '  ·  no charge' : (tier ? tier[0] + '  ·  ' + tier[1] + ' per month' : 'No plan chosen'))
   if (v.is_founding_vendor) line('Pricing', 'Founding vendor rate, locked in')
   if (v.subscription_status === 'trialing' && v.trial_ends_at) { const d = daysUntil(v.trial_ends_at); line('Trial ends', fmtDate(v.trial_ends_at) + (d !== null && d >= 0 ? '  (' + d + (d === 1 ? ' day' : ' days') + ' left)' : '')) }
+  if (!comp && v.subscription_status === 'trialing' && v.trial_ends_at) {
+    const amt = tier ? tier[1] : 'A$49 (Standard) or A$69 (Featured)'
+    if (v.stripe_subscription_id) { line('First payment', amt + ' on ' + fmtDate(v.trial_ends_at)); line('Then', amt + ' every month, on the same date') }
+    else { line('First payment', 'Due ' + fmtDate(v.trial_ends_at) + ' once you add a card. ' + amt + ' per month'); line('Card', 'Not added yet. Add one before your trial ends to keep your listing live.') }
+  }
   if (v.subscription_status === 'active' && v.current_period_end) line(v.cancel_at_period_end ? 'Ends on' : 'Next payment', fmtDate(v.current_period_end))
   if (v.subscription_status === 'cancelled' && v.current_period_end) line('Access until', fmtDate(v.current_period_end))
   if (v.subscription_status === 'paused' && v.pause_resumes_at) line('Resumes', fmtDate(v.pause_resumes_at))
